@@ -15,7 +15,7 @@ making it suitable for iterative development and testing.
 
 ***
 
-The Main Section
+Sections:
 
 * [Overview](https://github.com/DEEP-UNDER-ROV/DU-Control-Software-Documentation/wiki/Overview)
 * [Installation](https://github.com/DEEP-UNDER-ROV/DU-Control-Software-Documentation/wiki/Installation)
