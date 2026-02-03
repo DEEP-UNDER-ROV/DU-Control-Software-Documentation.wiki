@@ -15,9 +15,9 @@ The system bridges high-level computer vision logic with low-level flight contro
 
 ## 📸 Visuals & Demo
 
-<img width="2880" height="1800" alt="Screenshot from 2026-01-02 15-04-43" src="https://github.com/user-attachments/assets/51b146cf-bd45-447e-9111-9c5bf19c79a7" />
+<img width="500" height="450" alt="Screenshot from 2026-01-02 15-04-43" src="https://github.com/user-attachments/assets/51b146cf-bd45-447e-9111-9c5bf19c79a7" />
 
-<img width="2880" height="1800" alt="Screenshot from 2026-01-02 15-08-06" src="https://github.com/user-attachments/assets/ea9d48a0-a576-43e8-993b-d84b6bfa2bd7" />
+<img width="500" height="450" alt="Screenshot from 2026-01-02 15-08-06" src="https://github.com/user-attachments/assets/ea9d48a0-a576-43e8-993b-d84b6bfa2bd7" />
 
 
 ---
