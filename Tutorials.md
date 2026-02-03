@@ -188,5 +188,4 @@ ros2 run rov_autonomy_pkg perception_node
 # 11. Run Mission
 cd ~/rov_control_ws && source install/setup.bash
 ros2 run rov_autonomy_pkg sar_node
-
 `
