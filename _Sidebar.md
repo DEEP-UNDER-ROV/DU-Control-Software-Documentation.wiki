@@ -1,6 +1,6 @@
 **DU-CONTROL WIKI**
 
-* [Homepage]
+* [Homepage](https://github.com/DEEP-UNDER-ROV/DU-Control-Software-Documentation/wiki)
 
 Sections
 
