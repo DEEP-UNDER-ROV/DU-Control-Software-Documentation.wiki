@@ -133,3 +133,60 @@ ros2 run rov_autonomy_pkg sar_node`
 
 This node will arm the vehicle, switches to GUIDED mode, and executes the autonomous SAR 
 mission
+
+
+***
+
+# TL;DR
+
+`# 1. Create Workspace
+mkdir -p ~/rov_control_ws/src
+cd ~/rov_control_ws/src
+
+# 2. Clone Repository
+git clone [https://github.com/YOUR_USERNAME/rov_autonomy_pkg.git](https://github.com/YOUR_USERNAME/rov_autonomy_pkg.git)
+
+# 3. Install Dependencies
+cd ~/rov_control_ws
+rosdep install --from-paths src --ignore-src -r -y
+pip install opencv-python numpy
+
+# 4. Build
+colcon build --symlink-install
+source install/setup.bash
+
+# 5. Spawn Gazebo
+pkill -9 -f gz && pkill -9 -f sim_vehicle && pkill -9 -f arducopter && pkill -9 -f mavproxy && pkill -9 -f python3 && pkill -9 -f ruby
+#Spawn Gazebo
+# Set Path (Wajib)
+export GZ_SIM_SYSTEM_PLUGIN_PATH=$HOME/ardupilot_gazebo/build:${GZ_SIM_SYSTEM_PLUGIN_PATH}
+export GZ_SIM_RESOURCE_PATH=$HOME/ardupilot_gazebo/models:$HOME/ardupilot_gazebo/worlds:${GZ_SIM_RESOURCE_PATH}
+# Jalankan Gazebo
+gz sim -v4 -r bluerov2_underwater.sdf
+
+# 6. Run SITL
+cd ~/ardupilot/ArduSub
+# Gunakan mode JSON
+sim_vehicle.py -v ArduSub -f JSON -L RATBeach --console
+
+# 7. Run SITL Commands
+param set ARMING_CHECK 0
+param set DISARM_DELAY 0
+output add 127.0.0.1:14540
+
+# 8. Run MAVROS
+# Mode Listening di port 14540
+ros2 run mavros mavros_node --ros-args -p fcu_url:=udp://:14540@
+
+# 9. Run Image Bridge (Image from GZ to ROS)
+ros2 run ros_gz_image image_bridge /camera/image_raw
+
+# 10. Perception Node and Open Camera
+cd ~/rov_control_ws && source install/setup.bash
+ros2 run rov_autonomy_pkg perception_node
+
+# 11. Run Mission
+cd ~/rov_control_ws && source install/setup.bash
+ros2 run rov_autonomy_pkg sar_node
+
+`
